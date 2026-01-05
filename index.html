@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM Antigone - Édition Professionnelle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --border: #e1e8ed;
+        }
+
+        [data-theme="dark"] {
+            --bg: #1a1a2e;
+            --card-bg: #16213e;
+            --text: #e94560;
+            --primary: #ffffff;
+            --border: #0f3460;
+            --accent: #4cc9f0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--primary);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        /* Dark Mode Switcher */
+        .theme-switch {
+            position: absolute;
+            top: -20px;
+            right: 0;
+            cursor: pointer;
+            padding: 10px;
+            background: var(--accent);
+            color: white;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        h1 { margin: 0; font-size: 1.8rem; color: var(--primary); }
+        .author { font-size: 0.9rem; color: #7f8c8d; margin-top: 5px; }
+
+        #timer-container {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            background: var(--primary);
+            color: var(--bg);
+            padding: 10px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .question-text { font-weight: 600; margin-bottom: 15px; display: block; color: var(--primary); }
+
+        .options-group { display: grid; gap: 10px; }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--primary);
+        }
+
+        .option-label:hover { border-color: var(--accent); background: rgba(52, 152, 219, 0.1); }
+
+        input[type="radio"] { margin-right: 15px; cursor: pointer; }
+
+        .correct-answer { border-color: var(--success) !important; background: rgba(39, 174, 96, 0.1) !important; }
+        .wrong-answer { border-color: var(--danger) !important; background: rgba(231, 76, 60, 0.1) !important; }
+
+        button#submit-btn {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        #results-area {
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+            padding: 30px;
+            border-top: 2px solid var(--border);
+        }
+
+        .score-circle { font-size: 2.5rem; font-weight: bold; color: var(--accent); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="theme-switch" onclick="toggleTheme()">🌙 Mode Nuit</div>
+    <header>
+        <h1>🎭 QCM interactif – Antigone</h1>
+        <div class="author">Dr. Ahrazem Abdelouahid</div>
+    </header>
+
+    <div style="text-align: center;">
+        <div id="timer-container">⏱️ <span id="timer">02:00</span></div>
+    </div>
+
+    <form id="quiz-form">
+        <div class="question-card">
+            <span class="question-text">1. Qui prend la parole au début de la pièce ?</span>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="q1" data-correct="false"> Créon</label>
+                <label class="option-label"><input type="radio" name="q1" data-correct="true"> Le Prologue</label>
+                <label class="option-label"><input type="radio" name="q1" data-correct="false"> Antigone</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <span class="question-text">2. Quel sort est annoncé pour Antigone ?</span>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="q2" data-correct="false"> Elle se marie</label>
+                <label class="option-label"><input type="radio" name="q2" data-correct="true"> Elle va mourir</label>
+                <label class="option-label"><input type="radio" name="q2" data-correct="false"> Elle s’enfuit</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <span class="question-text">3. Quel lien unit Antigone et Ismène ?</span>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="q3" data-correct="true"> Elles sont sœurs</label>
+                <label class="option-label"><input type="radio" name="q3" data-correct="false"> Cousines</label>
+                <label class="option-label"><input type="radio" name="q3" data-correct="false"> Amies</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <span class="question-text">4. Qui est Hémon ?</span>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="q4" data-correct="false"> Le frère d’Antigone</label>
+                <label class="option-label"><input type="radio" name="q4" data-correct="true"> Le fils de Créon</label>
+                <label class="option-label"><input type="radio" name="q4" data-correct="false"> Un soldat</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <span class="question-text">5. Pourquoi la nourrice est-elle inquiète ?</span>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="q5" data-correct="false"> Antigone est malade</label>
+                <label class="option-label"><input type="radio" name="q5" data-correct="true"> Elle est sortie la nuit</label>
+                <label class="option-label"><input type="radio" name="q5" data-correct="false"> Elle a crié</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <span class="question-text">6. Pourquoi la pièce est-elle une tragédie ?</span>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="q6" data-correct="false"> Elle est comique</label>
+                <label class="option-label"><input type="radio" name="q6" data-correct="true"> Le destin mène à la mort</label>
+                <label class="option-label"><input type="radio" name="q6" data-correct="false"> Elle finit bien</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <span class="question-text">7. Qui est Créon pour Antigone ?</span>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="q7" data-correct="false"> Son père</label>
+                <label class="option-label"><input type="radio" name="q7" data-correct="true"> Son oncle</label>
+                <label class="option-label"><input type="radio" name="q7" data-correct="false"> Son frère</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <span class="question-text">8. Quel frère Antigone veut-elle enterrer ?</span>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="q8" data-correct="true"> Polynice</label>
+                <label class="option-label"><input type="radio" name="q8" data-correct="false"> Étéocle</label>
+                <label class="option-label"><input type="radio" name="q8" data-correct="false"> Hémon</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <span class="question-text">9. Quelle valeur défend Antigone avant tout ?</span>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="q9" data-correct="false"> La richesse</label>
+                <label class="option-label"><input type="radio" name="q9" data-correct="true"> La fidélité aux lois morales</label>
+                <label class="option-label"><input type="radio" name="q9" data-correct="false"> Le pouvoir</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <span class="question-text">10. Quelle attitude adopte Antigone face à la mort ?</span>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="q10" data-correct="true"> Elle l’accepte</label>
+                <label class="option-label"><input type="radio" name="q10" data-correct="false"> Elle la fuit</label>
+                <label class="option-label"><input type="radio" name="q10" data-correct="false"> Elle la nie</label>
+            </div>
+        </div>
+
+        <button type="button" id="submit-btn" onclick="validateQuiz()">Terminer le QCM</button>
+    </form>
+
+    <div id="results-area">
+        <div class="score-circle" id="final-score"></div>
+        <div id="grade-badge" style="font-size: 1.3rem; margin-top:10px;"></div>
+        <button onclick="location.reload()" style="margin-top:20px; background:none; border:none; color:var(--accent); cursor:pointer; text-decoration:underline;">Réessayer</button>
+    </div>
+</div>
+
+<script>
+    // Theme Switcher Logic
+    function toggleTheme() {
+        const body = document.documentElement;
+        const btn = document.querySelector('.theme-switch');
+        if (body.getAttribute('data-theme') === 'dark') {
+            body.removeAttribute('data-theme');
+            btn.textContent = "🌙 Mode Nuit";
+        } else {
+            body.setAttribute('data-theme', 'dark');
+            btn.textContent = "☀️ Mode Clair";
+        }
+    }
+
+    // Timer Logic
+    let timeLeft = 120;
+    const timerDisplay = document.getElementById('timer');
+    const countdown = setInterval(() => {
+        let min = Math.floor(timeLeft / 60);
+        let sec = timeLeft % 60;
+        timerDisplay.textContent = `${min.toString().padStart(2,'0')}:${sec.toString().padStart(2,'0')}`;
+        if (timeLeft <= 0) { clearInterval(countdown); validateQuiz(); }
+        timeLeft--;
+    }, 1000);
+
+    // Validation Logic
+    function validateQuiz() {
+        clearInterval(countdown);
+        let score = 0;
+        const cards = document.querySelectorAll('.question-card');
+        
+        cards.forEach(card => {
+            const inputs = card.querySelectorAll('input');
+            inputs.forEach(input => {
+                const label = input.parentElement;
+                if (input.checked) {
+                    if (input.dataset.correct === "true") {
+                        score++;
+                        label.classList.add('correct-answer');
+                    } else {
+                        label.classList.add('wrong-answer');
+                    }
+                } else if (input.dataset.correct === "true") {
+                    label.classList.add('correct-answer');
+                }
+                input.disabled = true;
+            });
+        });
+
+        const total = cards.length;
+        document.getElementById('results-area').style.display = "block";
+        document.getElementById('submit-btn').style.display = "none";
+        document.getElementById('final-score').textContent = `${score} / ${total}`;
+        
+        // Arabic Grades
+        let msg = "";
+        if (score >= total * 0.75) msg = "📊 تقدير: جيد";
+        else if (score >= total * 0.5) msg = "📊 تقدير: متوسط";
+        else msg = "📊 تقدير: ضعيف";
+        
+        document.getElementById('grade-badge').textContent = msg;
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
